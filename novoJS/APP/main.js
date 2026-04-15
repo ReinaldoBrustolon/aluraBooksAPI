@@ -1,9 +1,16 @@
 const btn = document.querySelectorAll('.btn')
 const livros = document.querySelector('#livros')
 
+
+//continuar tentado resolver o problema de renderização//
 btn.forEach(elementClick => {
     elementClick.addEventListener('click',()=>{
-        filter(elementClick)
+            filter(elementClick)
+
+        if (livros.innerHTML == '') {
+            livros.innerHTML = ''
+            
+        }
     })
 });
 
@@ -36,20 +43,18 @@ catch(erro) {livros.innerHTML = ` ${erro} naõ existe`} //end catch
 }
 
 function filter(elementClick) {
-    if (livros.innerHTML) {
-        livros.innerHTML = ''
-    } 
-
-     let elementsBtn = elementClick.textContent.toUpperCase()
-     const allBooks = document.querySelectorAll('.livro')
-     allBooks.forEach(itemsBooks => {
-     let categoryBook = itemsBooks.querySelector('.tag').textContent.toUpperCase()
-   
-    if (elementsBtn.includes(categoryBook)) {
-      livros.innerHTML += `<div class="livro">${itemsBooks.innerHTML}</div>`
     
-     }else(console.log('no includes'))
+    const elementsBtn = elementClick.textContent.toUpperCase()
+    const allBooks = document.querySelectorAll('.livro')
+     livros.innerHTML = ''
+     allBooks.forEach(itemsBooks => {
      
-    })
-     
+     categoryBook = itemsBooks.querySelector('.tag').textContent.toUpperCase()
+   
+     if (elementsBtn.includes(categoryBook)) {
+     livros.innerHTML += `<div class="livro">${itemsBooks.innerHTML}</div>`
+     } 
+ });
+        
+ 
 }
